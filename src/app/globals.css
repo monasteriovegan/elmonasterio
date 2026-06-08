@@ -1,26 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Macondo&family=Almendra:wght@400;700&family=MedievalSharp&family=Cinzel+Decorative:wght@700&family=Philosopher:wght@400;700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.font-uncial {
+  font-family: 'Uncial Antiqua', serif;
+}
+.font-macondo {
+  font-family: 'Macondo', cursive;
+}
+.font-almendra {
+  font-family: 'Almendra', serif;
+}
+.font-medieval {
+  font-family: 'MedievalSharp', cursive;
+}
+.font-cinzel-dec {
+  font-family: 'Cinzel Decorative', serif;
+}
+.font-philosopher {
+  font-family: 'Philosopher', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --color-forest-deep: #07190f;
+  --color-forest-medium: #0e2b1b;
+  --color-forest-light: #18442b;
+  --color-forest-glow: #245b3a;
+  
+  --color-emerald-glow: #10b981;
+  --color-emerald-dim: #064e3b;
+  --color-emerald-bright: #34d399;
+  
+  --color-amber-alchemy: #d97706;
+  --color-amber-glow: #f59e0b;
+  --color-amber-dim: #78350f;
+  --color-amber-bright: #fbbf24;
+  
+  --color-moss-deep: #1e2908;
+  --color-moss-medium: #3f6212;
+  --color-moss-light: #65a30d;
+  --color-moss-glow: #84cc16;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-sand: #fef08a;
+  --color-sand-dim: rgba(254, 240, 138, 0.11);
+  
+  --color-wellness-bg: #0b1a13;
+  --color-wellness-card: rgba(14, 43, 27, 0.45);
+  
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-float-slow: float 12s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-mist: mist 20s ease-in-out infinite;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1.5deg); }
   }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.3; filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.2)); }
+    50% { opacity: 0.6; filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.6)); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.03); opacity: 1; }
+  }
+  @keyframes mist {
+    0% { transform: translateX(-3%) translateY(-3%) scale(1); }
+    50% { transform: translateX(3%) translateY(3%) scale(1.05); }
+    100% { transform: translateX(-3%) translateY(-3%) scale(1); }
+  }
+}
+
+:root {
+  --background: #040a07;
+  --foreground: #ecfdf5;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* Clases personalizadas de Glassmorphism */
+.glass-panel {
+  background: rgba(14, 43, 27, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-glow {
+  background: rgba(20, 53, 37, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), 0 0 15px rgba(245, 158, 11, 0.05);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glow-border-emerald {
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+}
+
+.glow-border-amber {
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.1);
+}
+
+.radial-bg-glow {
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.15) 0%, rgba(4, 10, 7, 0) 70%);
+}
+
+.radial-bg-amber {
+  background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.1) 0%, rgba(4, 10, 7, 0) 75%);
+}
+
+/* Personalización del Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040a07;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #18442b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Clases auxiliares para texturas Solarpunk */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+}
+
+.text-glow-emerald {
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.8), 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.text-glow-amber {
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.8), 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+/* Scanner effect animation */
+@keyframes scanner {
+  0% { transform: translateY(0); opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { transform: translateY(500px); opacity: 0.1; }
+}
+
+.animate-scanner {
+  animation: scanner 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
